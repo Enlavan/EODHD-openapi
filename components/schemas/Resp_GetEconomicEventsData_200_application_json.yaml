@@ -1,0 +1,43 @@
+Resp_GetEconomicEventsData_200_application_json:
+  type: array
+  items:
+    type: object
+    properties:
+      type:
+        type: string
+        description: Type of economic event, e.g., 'Nonfarm Payrolls'.
+      comparison:
+        type: string
+        nullable: true
+        description: Comparison type (e.g., 'mom', 'qoq', 'yoy').
+      period:
+        type: string
+        nullable: true
+        description: Period associated with the data, e.g., 'May'.
+      country:
+        type: string
+        description: Country code in ISO 3166 format.
+      date:
+        type: string
+        format: date-time
+        description: Date and time of the event in 'YYYY-MM-DD HH:MM:SS' format.
+      actual:
+        type: number
+        nullable: true
+        description: Actual reported value for the event.
+      previous:
+        type: number
+        nullable: true
+        description: Previous value for the event.
+      estimate:
+        type: number
+        nullable: true
+        description: Estimated value for the event.
+      change:
+        type: number
+        nullable: true
+        description: Change in value from previous.
+      change_percentage:
+        type: number
+        nullable: true
+        description: Percentage change in value from previous.

@@ -1,0 +1,121 @@
+openapi: 3.1.0
+info:
+  title: EODHD Financial Data API
+  description: Comprehensive API for retrieving financial data including stock prices,
+    fundamentals, calendar events, news, and more from EOD Historical Data (eodhd.com)
+  version: 1.0.0
+  contact:
+    name: EODHD Support
+    url: https://eodhd.com
+    email: support@eodhd.com
+  termsOfService: https://eodhd.com/terms
+  license:
+    name: Proprietary
+    url: https://eodhd.com/terms
+servers:
+- url: https://eodhd.com/api
+  description: Primary API Server
+- url: https://eodhistoricaldata.com/api
+  description: Alternative API Server
+security:
+- ApiKeyAuth: []
+tags:
+- name: Calendar
+  description: Calendar events including earnings, IPOs, splits, and trends
+- name: End-of-Day Data
+  description: Historical and current end-of-day price data
+- name: Intraday Data
+  description: Real-time and intraday price data
+- name: Fundamentals
+  description: Fundamental data for stocks and companies
+- name: Exchanges
+  description: Exchange information and symbols
+- name: Economic Data
+  description: Economic events and macro indicators
+- name: Options
+  description: Options contracts and pricing data
+- name: News
+  description: Financial news and sentiment analysis
+- name: Technical
+  description: Technical analysis indicators
+- name: Screening
+  description: Stock screening tools
+- name: Dividends & Splits
+  description: Dividend and split history
+- name: Corporate Actions
+  description: Symbol changes and insider transactions
+- name: Market Data
+  description: Market capitalization and other market data
+- name: Logos
+  description: Company and ticker logos
+- name: User
+  description: User account and subscription information
+paths:
+  /calendar/earnings:
+    $ref: ./paths/calendar_earnings.yaml#/calendar/earnings
+  /calendar/ipos:
+    $ref: ./paths/calendar_ipos.yaml#/calendar/ipos
+  /calendar/splits:
+    $ref: ./paths/calendar_splits.yaml#/calendar/splits
+  /calendar/trends:
+    $ref: ./paths/calendar_trends.yaml#/calendar/trends
+  /div/{ticker}:
+    $ref: ./paths/div_ticker.yaml#/div/{ticker}
+  /economic-events:
+    $ref: ./paths/economic-events.yaml#/economic-events
+  /eod/{ticker}:
+    $ref: ./paths/eod_ticker.yaml#/eod/{ticker}
+  /eod-bulk-last-day/{exchange}:
+    $ref: ./paths/eod-bulk-last-day_exchange.yaml#/eod-bulk-last-day/{exchange}
+  /exchange-details/{EXCHANGE_CODE}:
+    $ref: ./paths/exchange-details_EXCHANGE_CODE.yaml#/exchange-details/{EXCHANGE_CODE}
+  /exchanges-list:
+    $ref: ./paths/exchanges-list.yaml#/exchanges-list
+  /exchange-symbol-list/{exchangeCode}:
+    $ref: ./paths/exchange-symbol-list_exchangeCode.yaml#/exchange-symbol-list/{exchangeCode}
+  /fundamentals/{ticker}:
+    $ref: ./paths/fundamentals_ticker.yaml#/fundamentals/{ticker}
+  /historical-market-cap/{ticker}:
+    $ref: ./paths/historical-market-cap_ticker.yaml#/historical-market-cap/{ticker}
+  /internal-user:
+    $ref: ./paths/internal-user.yaml#/internal-user
+  /intraday/{ticker}:
+    $ref: ./paths/intraday_ticker.yaml#/intraday/{ticker}
+  /macro-indicator/{country}:
+    $ref: ./paths/macro-indicator_country.yaml#/macro-indicator/{country}
+  /mp/unicornbay/options/contracts:
+    $ref: ./paths/mp_unicornbay_options_contracts.yaml#/mp/unicornbay/options/contracts
+  /mp/unicornbay/options/eod:
+    $ref: ./paths/mp_unicornbay_options_eod.yaml#/mp/unicornbay/options/eod
+  /mp/unicornbay/options/underlying-symbols:
+    $ref: ./paths/mp_unicornbay_options_underlying-symbols.yaml#/mp/unicornbay/options/underlying-symbols
+  /mp/unicornbay/spglobal/comp/{symbol}:
+    $ref: ./paths/mp_unicornbay_spglobal_comp_symbol.yaml#/mp/unicornbay/spglobal/comp/{symbol}
+  /mp/unicornbay/spglobal/list:
+    $ref: ./paths/mp_unicornbay_spglobal_list.yaml#/mp/unicornbay/spglobal/list
+  /news:
+    $ref: ./paths/news.yaml#/news
+  /real-time/{ticker}:
+    $ref: ./paths/real-time_ticker.yaml#/real-time/{ticker}
+  /screener:
+    $ref: ./paths/screener.yaml#/screener
+  /search/{query}:
+    $ref: ./paths/search_query.yaml#/search/{query}
+  /sentiments:
+    $ref: ./paths/sentiments.yaml#/sentiments
+  /splits/{ticker}:
+    $ref: ./paths/splits_ticker.yaml#/splits/{ticker}
+  /symbol-change-history:
+    $ref: ./paths/symbol-change-history.yaml#/symbol-change-history
+  /technical/{ticker}:
+    $ref: ./paths/technical_ticker.yaml#/technical/{ticker}
+  /ticks:
+    $ref: ./paths/ticks.yaml#/ticks
+  /logo/{symbol}:
+    $ref: ./paths/logo_symbol.yaml#/logo/{symbol}
+  /news-word-weights:
+    $ref: ./paths/news-word-weights.yaml#/news-word-weights
+  /insider-transactions:
+    $ref: ./paths/insider-transactions.yaml#/insider-transactions
+components:
+  $ref: components/index.yaml

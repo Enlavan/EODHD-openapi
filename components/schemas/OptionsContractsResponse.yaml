@@ -1,0 +1,16 @@
+OptionsContractsResponse:
+  type: object
+  required:
+  - meta
+  - data
+  - links
+  properties:
+    meta:
+      $ref: '#/components/schemas/MetaPagination'
+    data:
+      type: array
+      items:
+        $ref: '#/components/schemas/OptionsContractsItem'
+    links:
+      $ref: '#/components/schemas/Links'
+  additionalProperties: false

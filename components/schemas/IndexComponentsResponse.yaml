@@ -1,0 +1,14 @@
+IndexComponentsResponse:
+  type: object
+  required:
+  - General
+  - Components
+  - HistoricalTickerComponents
+  properties:
+    General:
+      $ref: '#/components/schemas/IndexGeneral'
+    Components:
+      $ref: '#/components/schemas/IndexComponentsMap'
+    HistoricalTickerComponents:
+      $ref: '#/components/schemas/HistoricalComponentsMap'
+  additionalProperties: false

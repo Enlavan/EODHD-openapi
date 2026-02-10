@@ -1,0 +1,15 @@
+UnderlyingSymbolsResponse:
+  type: object
+  required:
+  - meta
+  - data
+  properties:
+    meta:
+      $ref: '#/components/schemas/MetaPagination'
+    data:
+      type: array
+      items:
+        type: string
+    links:
+      $ref: '#/components/schemas/Links'
+  additionalProperties: false
