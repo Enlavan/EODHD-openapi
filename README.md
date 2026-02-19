@@ -207,7 +207,7 @@ Two API servers are available:
 Most endpoints support multiple output formats:
 
 - **JSON** (default): Structured JSON response
-- **CSV**: Comma-separated values
+- **CSV**: Comma-separated values (selected endpoints)
 - **XML**: XML format (selected endpoints)
 
 Specify format using the `fmt` query parameter:
