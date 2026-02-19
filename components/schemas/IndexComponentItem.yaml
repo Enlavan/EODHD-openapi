@@ -24,3 +24,4 @@ IndexComponentItem:
       - number
       - 'null'
   additionalProperties: false
+

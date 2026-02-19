@@ -4,12 +4,12 @@ Comprehensive OpenAPI 3.1.0 specification for the [EOD Historical Data (EODHD)](
 
 ## Overview
 
-This repository contains a complete, modular OpenAPI specification for the EODHD API, which provides access to:
+This repository contains a complete, modular OpenAPI specification for the EODHD API, covering **74 REST endpoints** across 22 categories. The API provides access to:
 
 - **End-of-Day (EOD) Data**: Historical and current stock prices
-- **Intraday & Real-time Data**: Live market data and ticks
-- **Fundamentals**: Company financial statements, valuations, and metrics
-- **Calendar Events**: Earnings, IPOs, splits, and trends
+- **Intraday & Real-time Data**: Live market data, ticks, and delayed quotes
+- **Fundamentals**: Company financial statements, valuations, metrics, and bulk fundamentals
+- **Calendar Events**: Earnings, IPOs, splits, dividends, and trends
 - **Economic Data**: Macro indicators and economic events
 - **Options Data**: Options contracts and pricing
 - **News & Sentiment**: Financial news and sentiment analysis
@@ -17,6 +17,15 @@ This repository contains a complete, modular OpenAPI specification for the EODHD
 - **Exchange Information**: Exchange details and symbol listings
 - **Corporate Actions**: Dividends, splits, symbol changes, and insider transactions
 - **Screening Tools**: Stock screening and search functionality
+- **Indices**: S&P/Dow Jones indices data and components
+- **US Treasury**: Bill rates, yield curves, long-term rates, and real yields
+- **Trading Hours**: Market hours, status, and lookup
+- **CBOE**: CBOE index data and listings
+- **ESG**: Environmental, Social, and Governance ratings (Investverte)
+- **Risk Analytics**: Performance, risk, volatility analysis (illio)
+- **Investment Analytics**: Risk scoring, bond analysis, bank financials (PRAAMS)
+
+> **Note**: EODHD also provides a WebSocket endpoint (`wss://ws.eodhistoricaldata.com/ws/{market}`) for real-time streaming data, which is documented separately and not included in this REST specification.
 
 ## Specification Structure
 
@@ -27,10 +36,15 @@ eodhd_openapi/
 ├── openapi.yaml                    # Main OpenAPI specification file
 ├── paths/                          # Individual endpoint definitions
 │   ├── calendar_earnings.yaml
-│   ├── calendar_ipos.yaml
-│   ├── eod_{ticker}.yaml
-│   ├── fundamentals_{ticker}.yaml
-│   └── ... (33 endpoint files total)
+│   ├── calendar_dividends.yaml
+│   ├── eod_ticker.yaml
+│   ├── fundamentals_ticker.yaml
+│   ├── cboe_indices.yaml
+│   ├── ust_yield-rates.yaml
+│   ├── mp_illio_chapters_*.yaml
+│   ├── mp_investverte_*.yaml
+│   ├── mp_praams_*.yaml
+│   └── ... (74 endpoint files total)
 ├── components/
 │   ├── index.yaml                 # Components index with references
 │   ├── securitySchemes.yaml       # API authentication schemes
@@ -53,13 +67,14 @@ eodhd_openapi/
 
 ## API Endpoints
 
-The specification includes 33 API endpoints organized by category:
+The specification includes 74 API endpoints organized by category:
 
 ### Calendar Events
 - `GET /calendar/earnings` - Upcoming and historical earnings
 - `GET /calendar/ipos` - IPO calendar
 - `GET /calendar/splits` - Stock splits calendar
 - `GET /calendar/trends` - Market trends calendar
+- `GET /calendar/dividends` - Dividends calendar
 
 ### End-of-Day Data
 - `GET /eod/{ticker}` - Historical EOD prices
@@ -70,9 +85,12 @@ The specification includes 33 API endpoints organized by category:
 - `GET /intraday/{ticker}` - Intraday price data
 - `GET /real-time/{ticker}` - Real-time quotes
 - `GET /ticks` - Tick-level data
+- `GET /us-quote-delayed` - US 15-minute delayed quotes
+- `GET /mp/unicornbay/tickdata/ticks` - Marketplace tick data
 
 ### Fundamentals
 - `GET /fundamentals/{ticker}` - Comprehensive fundamental data
+- `GET /bulk-fundamentals/{EXCHANGE}` - Bulk fundamentals for an exchange
 
 ### Exchanges
 - `GET /exchanges-list` - List all exchanges
@@ -108,11 +126,64 @@ The specification includes 33 API endpoints organized by category:
 - `GET /symbol-change-history` - Symbol changes
 - `GET /insider-transactions` - Insider trading data
 
-### Other
-- `GET /logo/{symbol}` - Company logos
+### Logos
+- `GET /logo/{symbol}` - Company logos (PNG)
+- `GET /logo-svg/{symbol}` - Company logos (SVG)
+
+### Indices (S&P/Dow Jones)
+- `GET /mp/unicornbay/spglobal/list` - S&P Global indices list
+- `GET /mp/unicornbay/spglobal/comp/{symbol}` - Index components
+
+### US Treasury
+- `GET /ust/bill-rates` - Treasury bill discount rates
+- `GET /ust/yield-rates` - Yield curve constant maturity rates
+- `GET /ust/long-term-rates` - Long-term average rates
+- `GET /ust/real-yield-rates` - TIPS-derived real yield rates
+
+### CBOE
+- `GET /cboe/indices` - List CBOE indices
+- `GET /cboe/index` - Historical CBOE index data
+
+### Trading Hours
+- `GET /mp/tradinghours/markets` - List all markets
+- `GET /mp/tradinghours/markets/lookup` - Lookup market by code
+- `GET /mp/tradinghours/markets/details` - Market trading hours details
+- `GET /mp/tradinghours/markets/status` - Current market status
+
+### ESG (Investverte)
+- `GET /mp/investverte/companies` - List ESG-rated companies
+- `GET /mp/investverte/countries` - ESG country scores
+- `GET /mp/investverte/sectors` - ESG sector scores
+- `GET /mp/investverte/esg/{symbol}` - Company ESG rating
+- `GET /mp/investverte/country/{symbol}` - Country ESG details
+- `GET /mp/investverte/sector/{symbol}` - Sector ESG details
+
+### Risk Analytics (illio)
+- `GET /mp/illio/chapters/best-and-worst/{id}` - Best/worst periods
+- `GET /mp/illio/chapters/beta-bands/{id}` - Beta bands analysis
+- `GET /mp/illio/chapters/volatility/{id}` - Volatility analysis
+- `GET /mp/illio/chapters/volume/{id}` - Volume analysis
+- `GET /mp/illio/chapters/performance/{id}` - Performance analysis
+- `GET /mp/illio/chapters/risk/{id}` - Risk analysis
+- `GET /mp/illio/categories/performance/{id}` - Category performance
+- `GET /mp/illio/categories/risk/{id}` - Category risk
+
+### Investment Analytics (PRAAMS)
+- `GET /mp/praams/bank/balance_sheet/ticker/{ticker}` - Bank balance sheet by ticker
+- `GET /mp/praams/bank/balance_sheet/isin/{isin}` - Bank balance sheet by ISIN
+- `GET /mp/praams/bank/income_statement/ticker/{ticker}` - Bank income statement by ticker
+- `GET /mp/praams/bank/income_statement/isin/{isin}` - Bank income statement by ISIN
+- `GET /mp/praams/analyse/bond/{isin}` - Bond analysis
+- `GET /mp/praams/analyse/equity/ticker/{ticker}` - Equity analysis by ticker
+- `GET /mp/praams/analyse/equity/isin/{isin}` - Equity analysis by ISIN
+- `GET /mp/praams/reports/bond/{isin}` - Bond report
+- `GET /mp/praams/reports/equity/ticker/{ticker}` - Equity report by ticker
+- `GET /mp/praams/reports/equity/isin/{isin}` - Equity report by ISIN
+- `GET /mp/praams/explore/bond` - Explore/search bonds
+- `GET /mp/praams/explore/equity` - Explore/search equities
+
+### User
 - `GET /internal-user` - User account information
-- `GET /mp/unicornbay/spglobal/comp/{symbol}` - S&P Global company data
-- `GET /mp/unicornbay/spglobal/list` - S&P Global company list
 
 ## Authentication
 
@@ -196,6 +267,26 @@ curl "https://eodhd.com/api/real-time/MSFT.US?api_token=YOUR_TOKEN&fmt=json"
 ### Get Fundamental Data
 ```bash
 curl "https://eodhd.com/api/fundamentals/GOOGL.US?api_token=YOUR_TOKEN"
+```
+
+### Get US Treasury Yield Rates
+```bash
+curl "https://eodhd.com/api/ust/yield-rates?api_token=YOUR_TOKEN&from=2024-01-01&to=2024-01-31&fmt=json"
+```
+
+### Get Market Trading Status
+```bash
+curl "https://eodhd.com/api/mp/tradinghours/markets/status?api_token=YOUR_TOKEN&fin_id=us.nyse&fmt=json"
+```
+
+### Get ESG Rating for a Company
+```bash
+curl "https://eodhd.com/api/mp/investverte/esg/AAPL.US?api_token=YOUR_TOKEN&fmt=json"
+```
+
+### Analyse Equity Risk (PRAAMS)
+```bash
+curl "https://eodhd.com/api/mp/praams/analyse/equity/ticker/AAPL.US?api_token=YOUR_TOKEN&fmt=json"
 ```
 
 ### Search for Symbols
@@ -297,9 +388,9 @@ Add new schema files to `components/schemas/` and reference them in `components/
 
 ## Specification Version
 
-- **Version**: 1.0.0
+- **Version**: 2.0.0
 - **OpenAPI**: 3.1.0
-- **Last Updated**: 2026-02-10
+- **Last Updated**: 2026-02-18
 
 ## License
 
@@ -317,9 +408,22 @@ To contribute to this specification:
 
 ## Tags
 
-`openapi` `api` `financial-data` `stocks` `market-data` `eodhd` `swagger` `rest-api` `trading` `finance`
+`openapi` `api` `financial-data` `stocks` `market-data` `eodhd` `swagger` `rest-api` `trading` `finance` `esg` `treasury` `options` `indices`
 
 ## Changelog
+
+### 2.0.0 (2026-02-18)
+- Expanded from 33 to 74 REST endpoints
+- Added 7 new tags: US Treasury, Trading Hours, CBOE, ESG, Risk Analytics, Investment Analytics, Indices
+- Added US Treasury endpoints (bill rates, yield curves, long-term rates, real yields)
+- Added CBOE index endpoints
+- Added Trading Hours marketplace endpoints (markets, lookup, details, status)
+- Added ESG/Investverte endpoints (companies, countries, sectors, ratings)
+- Added Risk Analytics/illio endpoints (best-and-worst, beta-bands, volatility, volume, performance, risk, categories)
+- Added Investment Analytics/PRAAMS endpoints (bank financials, bond/equity analysis, reports, explore)
+- Added calendar dividends, bulk fundamentals, SVG logos, US delayed quotes, marketplace tick data
+- Formalized Indices tag for S&P/Dow Jones endpoints
+- Version bump to 2.0.0
 
 ### 1.0.0 (2026-02-10)
 - Initial release

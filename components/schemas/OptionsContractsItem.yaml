@@ -11,5 +11,5 @@ OptionsContractsItem:
       type: string
       const: options-contracts
     attributes:
-      $ref: '#/components/schemas/OptionsCommonAttributes'
+      $ref: ./OptionsCommonAttributes.yaml#/OptionsCommonAttributes
   additionalProperties: false

@@ -1,5 +1,6 @@
 /intraday/{ticker}:
   get:
+    summary: Retrieve intraday historical price data
     description: Retrieve intraday historical stock data for a specific ticker.
     operationId: GetIntradayHistoricalData
     parameters:

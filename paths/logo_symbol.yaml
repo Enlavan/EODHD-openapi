@@ -41,7 +41,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '403':
         description: Forbidden (resource not available for current user).
         content:
@@ -50,7 +50,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '404':
         description: Not Found (no logo for symbol).
         content:
@@ -59,7 +59,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too Many Requests (rate limit exceeded).
         content:
@@ -68,6 +68,6 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - Logos

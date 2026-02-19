@@ -1,5 +1,6 @@
 /eod/{ticker}:
   get:
+    summary: Retrieve end-of-day historical price data
     description: Retrieve end-of-day historical data for a specific company by its
       ticker symbol, with optional filters for specific data points.
     operationId: GetEODDataByTicker

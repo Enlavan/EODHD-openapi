@@ -1,5 +1,6 @@
 /symbol-change-history:
   get:
+    summary: Retrieve symbol change history
     description: Retrieve the symbol change history within a specified date range.
       Only US exchanges are currently supported.
     operationId: GetSymbolChangeHistory

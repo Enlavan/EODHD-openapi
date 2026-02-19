@@ -26,7 +26,7 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/IndexListResponse'
+              $ref: ../components/schemas/IndexListResponse.yaml#/IndexListResponse
             examples:
               sample:
                 summary: Truncated list
@@ -55,7 +55,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '403':
         description: Forbidden
         content:
@@ -64,7 +64,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too Many Requests
         content:
@@ -73,6 +73,6 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - Indices

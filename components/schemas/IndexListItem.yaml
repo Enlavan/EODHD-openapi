@@ -64,3 +64,4 @@ IndexListItem:
       - string
       - 'null'
   additionalProperties: false
+

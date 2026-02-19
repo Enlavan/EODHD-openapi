@@ -1,4 +1,4 @@
 IndexListResponse:
   type: array
   items:
-    $ref: '#/components/schemas/IndexListItem'
+    $ref: ./IndexListItem.yaml#/IndexListItem

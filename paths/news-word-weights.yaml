@@ -65,7 +65,7 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WordWeightsResponse'
+              $ref: ../components/schemas/WordWeightsResponse.yaml#/WordWeightsResponse
             examples:
               sample:
                 summary: AAPL example (2025-04-08 > 2025-04-16, top-10)
@@ -91,31 +91,30 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '401':
         description: Unauthorized
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '404':
         description: No results found
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too many requests
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '500':
         description: Server error
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - News
-    - NLP

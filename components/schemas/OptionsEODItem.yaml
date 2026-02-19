@@ -11,5 +11,5 @@ OptionsEODItem:
       type: string
       const: options-eod
     attributes:
-      $ref: '#/components/schemas/OptionsCommonAttributes'
+      $ref: ./OptionsCommonAttributes.yaml#/OptionsCommonAttributes
   additionalProperties: false

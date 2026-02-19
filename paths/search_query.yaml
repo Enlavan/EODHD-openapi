@@ -1,5 +1,6 @@
 /search/{query}:
   get:
+    summary: Search stocks, companies, and ISINs
     description: Search for stocks, companies, or ISINs by a query (e.g., company
       name, stock symbol, or ISIN)
     operationId: SearchStocksByQuery
@@ -55,8 +56,7 @@
                   Currency:
                     type: string
                   ISIN:
-                    type: string
-                    nullable: true
+                    type: [string, "null"]
                   previousClose:
                     type: number
                   previousCloseDate:

@@ -16,8 +16,7 @@ Resp_SearchStocksByQuery_200_application_json:
       Currency:
         type: string
       ISIN:
-        type: string
-        nullable: true
+        type: [string, "null"]
       previousClose:
         type: number
       previousCloseDate:

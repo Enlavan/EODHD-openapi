@@ -1,5 +1,5 @@
 IndexComponentsMap:
   type: object
   additionalProperties:
-    $ref: '#/components/schemas/IndexComponentItem'
+    $ref: ./IndexComponentItem.yaml#/IndexComponentItem
   properties: {}

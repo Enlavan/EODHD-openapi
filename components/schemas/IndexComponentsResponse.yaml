@@ -6,9 +6,9 @@ IndexComponentsResponse:
   - HistoricalTickerComponents
   properties:
     General:
-      $ref: '#/components/schemas/IndexGeneral'
+      $ref: ./IndexGeneral.yaml#/IndexGeneral
     Components:
-      $ref: '#/components/schemas/IndexComponentsMap'
+      $ref: ./IndexComponentsMap.yaml#/IndexComponentsMap
     HistoricalTickerComponents:
-      $ref: '#/components/schemas/HistoricalComponentsMap'
+      $ref: ./HistoricalComponentsMap.yaml#/HistoricalComponentsMap
   additionalProperties: false

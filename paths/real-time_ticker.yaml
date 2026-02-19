@@ -1,5 +1,6 @@
 /real-time/{ticker}:
   get:
+    summary: Retrieve delayed real-time stock prices
     description: Retrieve live (delayed) stock prices for specified ticker(s).
     operationId: GetLiveDelayedStockPrices
     parameters:

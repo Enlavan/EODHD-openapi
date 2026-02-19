@@ -34,7 +34,7 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/IndexComponentsResponse'
+              $ref: ../components/schemas/IndexComponentsResponse.yaml#/IndexComponentsResponse
             examples:
               sample:
                 summary: GSPC.INDX (truncated)
@@ -75,7 +75,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '403':
         description: Forbidden
         content:
@@ -84,7 +84,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '404':
         description: Not Found
         content:
@@ -93,7 +93,7 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too Many Requests
         content:
@@ -102,6 +102,6 @@
               type: string
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - Indices

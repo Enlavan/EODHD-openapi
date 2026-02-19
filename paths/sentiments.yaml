@@ -1,5 +1,6 @@
 /sentiments:
   get:
+    summary: Retrieve market news sentiment data
     description: Retrieve sentiment analysis for financial news related to specified
       tickers.
     operationId: GetSentimentData
@@ -73,20 +74,21 @@
                       - count
                       - normalized
             example:
-              BTC-USD.CC:
-              - date: '2022-02-22'
-                count: 8
-                normalized: -0.1811
-              - date: '2022-02-21'
-                count: 5
-                normalized: 0.2824
-              AAPL.US:
-              - date: '2022-02-22'
-                count: 23
-                normalized: 0.6152
-              - date: '2022-02-21'
-                count: 23
-                normalized: 0.3668
+              ticker:
+                BTC-USD.CC:
+                - date: '2022-02-22'
+                  count: 8
+                  normalized: -0.1811
+                - date: '2022-02-21'
+                  count: 5
+                  normalized: 0.2824
+                AAPL.US:
+                - date: '2022-02-22'
+                  count: 23
+                  normalized: 0.6152
+                - date: '2022-02-21'
+                  count: 23
+                  normalized: 0.3668
       '400':
         description: Invalid request parameters.
       '401':

@@ -1,5 +1,6 @@
 /exchange-details/{EXCHANGE_CODE}:
   get:
+    summary: Retrieve details for a specific exchange
     description: Retrieve exchange details, trading hours, holidays, and active tickers
       for a specified exchange.
     operationId: GetExchangeDetails

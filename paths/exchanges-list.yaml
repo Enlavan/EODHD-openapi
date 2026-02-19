@@ -1,5 +1,6 @@
 /exchanges-list:
   get:
+    summary: List supported exchanges
     description: Retrieve the list of supported exchanges with their details.
     operationId: GetListOfExchanges
     parameters:

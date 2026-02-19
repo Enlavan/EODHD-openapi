@@ -1,5 +1,6 @@
 /news:
   get:
+    summary: Retrieve financial news articles
     description: Retrieve financial news articles for a specific company ticker or
       topic
     operationId: GetFinancialNews

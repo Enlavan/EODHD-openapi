@@ -6,7 +6,7 @@ OptionsEODCompactResponse:
   - links
   properties:
     meta:
-      $ref: '#/components/schemas/MetaPagination'
+      $ref: ./MetaPagination.yaml#/MetaPagination
     data:
       type: array
       items:
@@ -19,5 +19,5 @@ OptionsEODCompactResponse:
           - 'null'
         description: Row aligned to columns listed in meta.fields.
     links:
-      $ref: '#/components/schemas/Links'
+      $ref: ./Links.yaml#/Links
   additionalProperties: false

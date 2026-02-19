@@ -1,5 +1,5 @@
 HistoricalComponentsMap:
   type: object
   additionalProperties:
-    $ref: '#/components/schemas/HistoricalComponentItem'
+    $ref: ./HistoricalComponentItem.yaml#/HistoricalComponentItem
   properties: {}

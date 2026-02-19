@@ -18,15 +18,13 @@ Resp_GetInsiderTransactions_200_application_json:
         format: date
         description: Date the transaction was reported to the SEC
       ownerCik:
-        type: string
-        nullable: true
+        type: [string, "null"]
         description: Unique identifier for the owner in SEC filings
       ownerName:
         type: string
         description: Name of the insider who executed the transaction
       ownerRelationship:
-        type: string
-        nullable: true
+        type: [string, "null"]
         description: Relationship of the owner to the company (e.g., Director)
       ownerTitle:
         type: string
@@ -55,8 +53,7 @@ Resp_GetInsiderTransactions_200_application_json:
         - D
         description: Indicates whether securities were Acquired (A) or Disposed (D)
       postTransactionAmount:
-        type: integer
-        nullable: true
+        type: [integer, "null"]
         description: Total number of shares held by the insider post-transaction
       link:
         type: string

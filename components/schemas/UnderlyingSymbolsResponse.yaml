@@ -5,11 +5,11 @@ UnderlyingSymbolsResponse:
   - data
   properties:
     meta:
-      $ref: '#/components/schemas/MetaPagination'
+      $ref: ./MetaPagination.yaml#/MetaPagination
     data:
       type: array
       items:
         type: string
     links:
-      $ref: '#/components/schemas/Links'
+      $ref: ./Links.yaml#/Links
   additionalProperties: false

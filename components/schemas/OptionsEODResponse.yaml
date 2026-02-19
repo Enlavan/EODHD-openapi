@@ -6,11 +6,11 @@ OptionsEODResponse:
   - links
   properties:
     meta:
-      $ref: '#/components/schemas/MetaPagination'
+      $ref: ./MetaPagination.yaml#/MetaPagination
     data:
       type: array
       items:
-        $ref: '#/components/schemas/OptionsEODItem'
+        $ref: ./OptionsEODItem.yaml#/OptionsEODItem
     links:
-      $ref: '#/components/schemas/Links'
+      $ref: ./Links.yaml#/Links
   additionalProperties: false

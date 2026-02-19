@@ -131,8 +131,8 @@
           application/json:
             schema:
               oneOf:
-              - $ref: '#/components/schemas/OptionsEODResponse'
-              - $ref: '#/components/schemas/OptionsEODCompactResponse'
+              - $ref: ../components/schemas/OptionsEODResponse.yaml#/OptionsEODResponse
+              - $ref: ../components/schemas/OptionsEODCompactResponse.yaml#/OptionsEODCompactResponse
             examples:
               standard:
                 summary: Standard JSON (objects)
@@ -239,30 +239,30 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '403':
         description: Forbidden
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '404':
         description: Not Found
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '422':
         description: Unprocessable Entity
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too Many Requests
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - Options

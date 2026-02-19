@@ -179,11 +179,11 @@ Resp_GetFundamentalData_200_application_json:
             annual:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow
             quarterly:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow
         Income_Statement:
           type: object
           description: Income statement data
@@ -191,11 +191,11 @@ Resp_GetFundamentalData_200_application_json:
             annual:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow
             quarterly:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow
         Cash_Flow:
           type: object
           description: Cash flow data
@@ -203,8 +203,8 @@ Resp_GetFundamentalData_200_application_json:
             annual:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow
             quarterly:
               type: array
               items:
-                $ref: '#/components/schemas/FinancialStatementRow'
+                $ref: ./FinancialStatementRow.yaml#/FinancialStatementRow

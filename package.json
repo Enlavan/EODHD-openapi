@@ -1,6 +1,6 @@
 {
   "name": "eodhd-openapi-spec",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "OpenAPI 3.1.0 specification for EODHD Financial Data API",
   "main": "openapi.yaml",
   "scripts": {
@@ -24,16 +24,16 @@
     "finance",
     "rest-api"
   ],
-  "author": "EODHD API Team",
+  "author": "Alex Chernyshev",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/eodhd-openapi-spec.git"
+    "url": "https://github.com/Enlavan/EODHD-openapi.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/eodhd-openapi-spec/issues"
+    "url": "https://github.com/Enlavan/EODHD-openapi/issues"
   },
-  "homepage": "https://github.com/yourusername/eodhd-openapi-spec#readme",
+  "homepage": "https://github.com/Enlavan/EODHD-openapi#readme",
   "devDependencies": {
     "@redocly/cli": "^1.10.0",
     "@openapitools/openapi-generator-cli": "^2.9.0"

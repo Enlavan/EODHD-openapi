@@ -1,5 +1,6 @@
 /eod-bulk-last-day/{exchange}:
   get:
+    summary: Retrieve bulk EOD, splits, or dividends data
     description: Retrieve bulk end-of-day data, splits, or dividends for an entire
       exchange or specific tickers, with an option for extended data.
     operationId: GetBulkEODData
@@ -101,6 +102,8 @@
                     volume:
                       type: integer
                       description: Trading volume.
+                  required:
+                  - exchange_short_name
               - type: array
                 items:
                   type: object
@@ -118,6 +121,8 @@
                     split:
                       type: string
                       description: Stock split ratio.
+                  required:
+                  - split
                 description: Bulk splits data.
               - type: array
                 items:
@@ -165,6 +170,8 @@
                     unadjustedValue:
                       type: number
                       description: Unadjusted dividend value.
+                  required:
+                  - dividend
                 description: Bulk dividends data.
             examples:
               default:
@@ -218,13 +225,13 @@
                 - code: 18RA
                   exchange: F
                   date: '2024-11-05'
-                  dividend: '0.07000'
+                  dividend: 0.07
                   currency: USD
                   declarationDate: null
                   recordDate: null
                   paymentDate: null
                   period: null
-                  unadjustedValue: '0.0700000000'
+                  unadjustedValue: 0.07
       '400':
         description: Invalid request parameters.
       '401':

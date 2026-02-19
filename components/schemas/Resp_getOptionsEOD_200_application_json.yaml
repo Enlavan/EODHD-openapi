@@ -1,4 +1,4 @@
 Resp_getOptionsEOD_200_application_json:
   oneOf:
-  - $ref: '#/components/schemas/OptionsEODResponse'
-  - $ref: '#/components/schemas/OptionsEODCompactResponse'
+  - $ref: ./OptionsEODResponse.yaml#/OptionsEODResponse
+  - $ref: ./OptionsEODCompactResponse.yaml#/OptionsEODCompactResponse

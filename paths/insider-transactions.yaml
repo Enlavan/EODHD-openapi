@@ -58,7 +58,7 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resp_GetInsiderTransactions_200_application_json'
+              $ref: ../components/schemas/Resp_GetInsiderTransactions_200_application_json.yaml#/Resp_GetInsiderTransactions_200_application_json
             examples:
               example1:
                 summary: Sample insider transaction data
@@ -67,7 +67,7 @@
                   exchange: US
                   date: '2023-03-09'
                   reportDate: '2023-03-13'
-                  ownerCik: 0000320193
+                  ownerCik: '0000320193'
                   ownerName: Tim Cook
                   ownerRelationship: CEO
                   ownerTitle: CEO

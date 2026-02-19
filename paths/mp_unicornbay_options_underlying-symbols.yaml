@@ -42,7 +42,7 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnderlyingSymbolsResponse'
+              $ref: ../components/schemas/UnderlyingSymbolsResponse.yaml#/UnderlyingSymbolsResponse
             examples:
               sample:
                 summary: First page (truncated)
@@ -72,30 +72,30 @@
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '403':
         description: Forbidden
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '404':
         description: Not Found
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '422':
         description: Unprocessable Entity
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
       '429':
         description: Too Many Requests
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Error'
+              $ref: ../components/schemas/Error.yaml#/Error
     tags:
     - Options
